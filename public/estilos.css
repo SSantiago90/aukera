@@ -1,0 +1,316 @@
+@font-face {
+  font-family: DM;
+  src: url('/assets/sans.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Instrument;
+  src: url('/assets/serif.woff2') format('woff2');
+  font-display: swap;
+}
+:root {
+  --vino: #78222a;
+  --rojo: #942b2c;
+  --tinta: #272320;
+  --papel: #f7f4ee;
+  --suave: #625d58;
+  --linea: #dcd6cf;
+  --margen: max(6vw, (100vw - 1420px) / 2);
+  --titulo: Instrument, Georgia, serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; font: 400 16px/1.55 DM, sans-serif; color: var(--tinta); background: white }
+h1,h2,h3,p,figure,dl,dd { margin: 0 }
+h1,h2,h3 { text-wrap: balance }
+h1,h2 { font: 400 clamp(54px,6vw,100px)/1.02 var(--titulo); letter-spacing: -.025em }
+h2 { font-size: clamp(38px,4vw,72px) }
+h3 { font-size: 19px; font-weight: 560 }
+p { text-wrap: pretty; overflow-wrap: anywhere }
+img { display: block; max-width: 100%; height: auto }
+svg { width: 21px; height: 21px; flex: none }
+a { color: inherit; text-decoration: none }
+button,select,input,textarea { font: inherit; color: inherit; background: none; border: 0; padding: 0 }
+a,button,select { touch-action: manipulation; cursor: pointer; -webkit-tap-highlight-color: #99292925 }
+button:disabled { cursor: default; opacity: .4 }
+:focus-visible { outline: 3px solid #207b99; outline-offset: 3px }
+.portada :focus-visible { outline-color: #ffd989 }
+[hidden] { display: none !important }
+.oculto,.saltar:not(:focus) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+.saltar:focus { position: absolute; z-index: 5; background: white; padding: 16px }
+.icono { display: inline-grid; place-items: center; height: 44px; width: 44px; border-radius: 50% }
+.icono:hover { background: var(--papel); color: var(--rojo) }
+.boton,.texto,.externo { display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-weight: 600; min-height: 44px }
+.boton { background: var(--vino); color: white; padding: 16px 24px; border-radius: 4px; font-size: 16px; gap: 24px }
+.boton:hover { background: #53131c }
+.claro { background: #fffdf7; color: var(--vino) }
+.claro:hover { background: #f6e4ce }
+.texto,.externo { color: var(--vino) }
+.externo { gap: 6px; font-size: 15px }
+.externo svg { width: 17px }
+.texto:hover,.externo:hover,.linea a:hover,footer a:not(.marca):hover { text-decoration: underline; text-underline-offset: 5px }
+header,header nav,.acciones,.bolsa,.titulo,.franja,.ubicacion-mapa,.redes,.legal,.compra,.cantidad,.opciones,.campo-buscar,.filtros {
+  display: flex;
+  align-items: center;
+}
+header {
+  padding: 0 var(--margen);
+  min-height: 94px;
+  position: relative;
+  z-index: 2;
+  justify-content: space-between;
+  border-bottom: 1px solid #19141012;
+  font-size: 15px;
+  font-weight: 540;
+}
+.marca { width: 114px; height: 78px; display: grid; place-content: center; overflow: hidden; flex: none }
+.marca img { max-width: none; width: 130px; mix-blend-mode: multiply }
+header nav { gap: clamp(24px,3vw,52px) }
+header nav a { display: flex; align-items: center; height: 44px; position: relative }
+header nav a:hover,.bolsa:hover,[aria-current] { color: var(--rojo) }
+header nav [aria-current]::after { content: ""; position: absolute; inset: auto 0 2px; height: 2px; background: var(--rojo) }
+.acciones { gap: 18px }
+.bolsa { gap: 10px; min-height: 44px }
+.bolsa::before { content: ""; width: 1px; height: 24px; background: var(--linea); margin-right: 14px }
+.bolsa b { display: grid; place-content: center; min-width: 22px; padding: 0 4px; height: 22px; border-radius: 20px; font-size: 12px; background: var(--vino); color: white; font-weight: 550 }
+.menu { display: none }
+
+/* Vidriera */
+.portada {
+  display: grid;
+  grid-template-columns: 47% 53%;
+  grid-template-rows: 1fr auto;
+  min-height: clamp(570px,45.4vw,800px);
+  color: #fffbf2;
+  background: var(--vino);
+}
+.introduccion { padding: clamp(50px,5vw,92px) 28px 40px var(--margen); align-self: center }
+.ubicacion { display: flex; align-items: center; gap: 15px; color: #f4dcc4; text-transform: uppercase; font-size: 12px; font-weight: 560; letter-spacing: .17em }
+.ubicacion::before { content: ""; height: 1px; width: 38px; background: #dbb481 }
+.portada h1 { font-size: clamp(78px,7.8vw,138px); line-height: .94; margin: 28px 0 24px; letter-spacing: -.026em }
+.portada p { font-size: clamp(17px,1.35vw,22px); max-width: 23em; line-height: 1.5; color: #f7eae2 }
+.portada .boton { margin-top: 32px; gap: 38px }
+.escena { grid-area: 1 / 2 / 3; position: relative; background: #ded4c9 }
+.escena img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center 44% }
+.etiqueta {
+  position: absolute;
+  right: 6%;
+  bottom: 7%;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 15px;
+  font-weight: 550;
+  background: #fffdf7;
+  color: var(--tinta);
+  padding: 14px 19px;
+  border-radius: 3px;
+}
+.etiqueta:hover { background: var(--vino); color: white }
+.etiqueta svg { width: 18px }
+.controles { display: flex; align-items: center; gap: 12px; padding: 0 0 clamp(36px,3.3vw,60px) var(--margen) }
+.controles .icono { border: 1px solid #f5e3d490; width: 47px; height: 47px }
+.indice { display: flex; align-items: center; gap: 14px; margin-left: 16px; font-size: 13px; font-variant-numeric: tabular-nums; color: #e4c2ba }
+.indice span { color: white }
+.indice div { width: 105px; height: 2px; background: #ffffff45 }
+.indice i { display: block; background: white; width: calc(100% / 3); height: 100% }
+.ambientes { padding: clamp(35px,3.5vw,65px) var(--margen); background: var(--papel); display: grid; grid-template-columns: repeat(3,1fr) }
+.ambientes a { display: flex; align-items: center; gap: 1.5vw; padding-right: 3.4vw }
+.ambientes a+a { border-left: 1px solid #d8d1c5; padding-left: 3.4vw }
+.ambientes a:last-child { padding-right: 0 }
+.ambientes h2 { font-size: clamp(32px,2.75vw,50px); margin-bottom: 5px }
+.ambientes span { color: var(--suave); font-size: 15px }
+.ambientes a:hover,.dibujo { color: var(--vino) }
+.ambientes a:hover svg:last-child,.pieza:hover svg { transform: translate(3px,-3px) }
+.dibujo { width: clamp(48px,4.1vw,74px); height: auto }
+.ambientes svg:last-child { margin-left: auto; width: 24px; height: 24px }
+
+/* Catálogo */
+.bloque { padding: clamp(48px,5.6vw,100px) var(--margen) }
+.titulo,.franja,.ubicacion-mapa,.legal { justify-content: space-between; gap: 20px }
+.titulo { margin-bottom: 40px }
+.franja { background: var(--vino); color: white; padding: 65px var(--margen) }
+.piezas { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 44px 2vw }
+article { position: relative }
+.pieza { display: block }
+.marco { position: relative; aspect-ratio: 4/4.6; background: var(--papel); overflow: hidden }
+.marco img { height: 100%; width: 100%; object-fit: cover }
+[data-id="silla-fresa"] .marco img { object-position: center bottom }
+.pieza:hover img { transform: scale(1.025) }
+.pieza h3 { display: flex; align-items: center; gap: 10px; justify-content: space-between; font: 400 clamp(27px,2.4vw,42px)/1.15 var(--titulo); margin: 18px 0 6px }
+.pieza:hover h3 { color: var(--vino) }
+.pieza span,.nota,.ficha>span,small,figcaption,#resultado { color: var(--suave); font-size: 14px }
+.sumar { position: absolute; top: 15px; right: 15px; background: white; color: var(--vino) }
+.sumar:hover { background: var(--vino); color: white }
+.campo-buscar { border-bottom: 1px solid #928a82; gap: 14px; width: min(100%,340px) }
+.campo-buscar input { min-width: 0; width: 100%; min-height: 48px }
+.filtros { gap: 22px; padding: 18px 0; margin-bottom: 30px; border-block: 1px solid var(--linea) }
+.opciones { gap: 4px }
+.opciones button { padding: 10px 20px; border-radius: 30px; min-height: 44px }
+.opciones button:hover { background: var(--papel) }
+.opciones [aria-pressed=true],.opciones [aria-pressed=true]:hover { background: var(--vino); color: white }
+.filtros select { padding: 8px 14px; min-height: 44px; background: white; border-left: 1px solid var(--linea) }
+#resultado { margin-left: auto }
+.vacio { padding: 48px 0; min-height: 260px }
+.vacio p { margin: 20px 0 }
+.vacio .texto { margin-left: 20px }
+.producto { padding-top: 24px }
+.detalle,.pareja { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7vw }
+.detalle { margin-top: 22px; align-items: center }
+.galeria>img { height: min(45vw,650px); width: 100%; object-fit: contain; background: var(--papel) }
+.miniaturas { display: flex; gap: 12px; margin-top: 12px }
+.miniaturas button { padding: 3px; border: 1px solid transparent }
+.miniaturas [aria-pressed=true],.miniaturas button:hover { border-color: var(--vino) }
+.miniaturas img { width: 60px; height: 68px; object-fit: cover }
+.ficha { max-width: 540px }
+.ficha h1 { margin: 16px 0 20px }
+.ficha p:not(.nota),.relato p,.proyecto p { font-size: 18px; color: #494540; line-height: 1.7 }
+dl { margin: 30px 0 }
+dl div { display: flex; gap: 12px; justify-content: space-between; padding-block: 14px; border-bottom: 1px solid var(--linea) }
+dt { font-weight: 600 }
+dd { text-align: right }
+.compra { gap: 16px }
+.compra .boton { flex: 1 }
+.cantidad { width: max-content; border: 1px solid var(--linea); border-radius: 4px }
+.cantidad button { width: 44px; min-height: 46px; font-size: 20px }
+.cantidad button:hover:enabled { background: var(--papel) }
+.cantidad output { min-width: 28px; text-align: center }
+.nota { margin-top: 15px }
+.relacionadas { border-top: 1px solid var(--linea) }
+.relacionadas h2 { margin-bottom: 32px }
+
+/* Proyecto, consulta y local */
+.historia figure,.relato,.contacto .pareja,.consulta .pareja { margin-top: 44px }
+.historia img { width: 100%; height: min(43vw,650px); object-fit: cover; object-position: 50% 40% }
+figcaption { margin-top: 10px }
+.relato p,.proyecto p,.contacto p { margin-bottom: 20px }
+.proyecto,.consulta .pareja { align-items: start }
+.proyecto .bajada { margin-top: 26px; font-size: 20px }
+.proceso { border-block: 1px solid var(--linea); padding: 24px 0 8px; margin: 28px 0 }
+.proceso h2 { font-size: 36px; margin-bottom: 8px }
+.pareja form,dialog { padding: clamp(24px,3.5vw,62px); background: var(--papel) }
+.pareja form { display: grid; gap: 20px; min-width: 0 }
+.pareja form h2,.contacto h2,dialog h2 { font-size: clamp(36px,3.5vw,56px); margin-bottom: 10px }
+.pareja label { display: grid; gap: 6px; font-size: 15px; font-weight: 550 }
+.pareja :is(input,select,textarea) { background: white; border: 1px solid var(--linea); border-radius: 3px; width: 100%; min-width: 0; padding: 12px; font-size: 16px; font-weight: 400; resize: vertical }
+.contacto .pareja { grid-template-columns: 4fr 6fr }
+.contacto h3 { margin: 26px 0 7px }
+.contacto .nota { max-width: 48ch }
+.contacto iframe { width: 100%; border: 0; background: var(--papel); display: block }
+.ubicacion-mapa { margin-top: 10px; flex-wrap: wrap }
+.redes { gap: 24px; flex-wrap: wrap; margin: 18px 0 }
+.linea { display: flex; align-items: center; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--linea) }
+.linea:first-child { border-top: 1px solid var(--linea) }
+.linea img { object-fit: cover; height: 114px; flex: none }
+.linea a { font-size: 20px; font-weight: 550 }
+.linea .cantidad,.linea p { margin-top: 9px }
+.quitar { margin-left: auto; font-size: 14px; color: var(--vino); text-decoration: underline; min-height: 44px }
+.quitar:hover { color: black }
+dialog { width: min(92vw,570px); border: 0; color: var(--tinta); overscroll-behavior: contain }
+dialog::backdrop { background: #1a1111aa }
+body:has(dialog[open]) { overflow: hidden }
+dialog .icono { position: absolute; right: 14px; top: 14px }
+dialog .boton { margin-top: 18px }
+#mensaje { white-space: pre-wrap; background: white; margin: 24px 0; padding: 18px }
+footer { padding: 62px var(--margen) 26px; background: var(--papel); border-top: 1px solid var(--linea); font-size: 15px }
+.columnas { display: grid; grid-template-columns: 1.2fr 1fr 1.45fr .7fr; gap: 32px }
+.columnas>div { display: flex; flex-direction: column; align-items: start; gap: 10px; overflow-wrap: anywhere }
+.columnas p { max-width: 24ch; margin-top: 6px }
+.columnas .externo { min-height: auto; color: inherit; font-weight: 400 }
+footer h2 { font: 650 16px DM,sans-serif; margin: 4px 0 12px; letter-spacing: normal }
+.legal { border-top: 1px solid var(--linea); padding-top: 22px; margin-top: 52px; color: var(--suave); font-size: 13px }
+
+@media (prefers-reduced-motion:no-preference) {
+  a,button { transition: background-color .2s,color .2s }
+  .pieza img,.pieza svg,.ambientes svg,.indice i { transition: transform .3s }
+}
+@media (max-width:1100px) {
+  :root { --margen: 4.5vw }
+  .acciones { gap: 8px }
+  header nav { gap: 21px }
+  .ambientes a { padding-right: 2vw }
+  .ambientes a+a { padding-left: 2vw }
+  .ambientes span { font-size: 14px }
+  .detalle,.pareja { gap: 4vw }
+  .compra .boton { gap: 10px; padding-inline: 13px }
+}
+@media (max-width:920px) {
+  header { min-height: 78px }
+  .marca { width: 94px; height: 66px }
+  .marca img { width: 110px }
+  .menu { display: inline-grid }
+  .menu[aria-expanded=false] svg+svg,.menu[aria-expanded=true] svg:first-child { display: none }
+  header nav { display: none; position: absolute; top: 100%; left: 0; width: 100%; padding: 18px var(--margen) 28px; border-bottom: 1px solid var(--linea); background: white }
+  header nav.abierto { display: flex; flex-direction: column; gap: 6px; align-items: start }
+  .portada h1 { font-size: 8.8vw }
+  .portada { min-height: 510px }
+  .ambientes span { display: none }
+  .compra { flex-wrap: wrap }
+  .compra .boton { flex: auto }
+  .columnas { grid-template-columns: 1fr 1fr }
+  .contacto .pareja { grid-template-columns: 1fr 1.1fr }
+  .linea { gap: 10px }
+  .linea img { width: 72px; height: 100px }
+  .linea a { font-size: 16px }
+}
+@media (max-width:720px) {
+  :root { --margen: 6vw }
+  header { min-height: 70px; padding-right: 3vw }
+  .marca { width: 84px; height: 60px }
+  .marca img { width: 96px }
+  .bolsa::before,.bolsa span { display: none }
+  .bolsa { gap: 5px }
+  .acciones { gap: 6px }
+  .portada { grid-template-columns: 100%; grid-template-rows: auto auto; min-height: 0 }
+  .introduccion { padding: 38px var(--margen) 34px }
+  .ubicacion { font-size: 10px; gap: 10px }
+  .ubicacion::before { width: 27px }
+  .portada h1 { font-size: clamp(56px,16vw,83px); margin: 19px 0 16px }
+  .portada p { font-size: 16px; max-width: 330px }
+  .portada .boton { margin-top: 22px; padding: 13px 18px; font-size: 15px; gap: 26px }
+  .escena { grid-area: 2/1; height: min(94vw,500px) }
+  .etiqueta { font-size: 14px; bottom: 20px; padding: 12px 15px; gap: 14px }
+  .controles { grid-area: 2/1; align-self: end; z-index: 1; padding: 0 0 20px var(--margen); gap: 7px; width: fit-content }
+  .controles .icono { background: #fffdf7; color: var(--tinta); height: 45px; width: 45px }
+  .indice { display: none }
+  .ambientes { grid-template-columns: 1fr; padding: 8px var(--margen) }
+  .ambientes a,.ambientes a+a { padding: 21px 0; border-left: 0; gap: 18px }
+  .ambientes a+a { border-top: 1px solid var(--linea) }
+  .ambientes h2 { margin-bottom: 1px; font-size: 30px }
+  .ambientes span { display: block }
+  .titulo,.franja,.legal { flex-direction: column; align-items: start; gap: 12px }
+  .titulo { margin-bottom: 22px }
+  .piezas { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 30px 4vw }
+  .pieza h3 { margin: 12px 0 4px; font-size: 26px }
+  .pieza h3 svg { display: none }
+  .pieza span { font-size: 13px }
+  .sumar { right: 6px; top: 6px }
+  .bloque:not(.catalogo) article:first-child { grid-column: 1 / -1 }
+  .franja { padding-block: 42px; gap: 26px }
+  .filtros { flex-wrap: wrap; gap: 12px; padding: 12px 0; margin-bottom: 24px }
+  .opciones { width: 100% }
+  .opciones button { padding-inline: 16px }
+  .filtros select { border: 0; padding-left: 0; font-size: 15px }
+  .campo-buscar { width: 100%; max-width: none }
+  .pareja,.contacto .pareja,.detalle { grid-template-columns: minmax(0,1fr); gap: 34px }
+  .producto { padding-top: 12px }
+  .detalle { margin-top: 10px }
+  .galeria>img { height: min(103vw,490px) }
+  .miniaturas img { height: 52px; width: 48px }
+  .compra { gap: 8px }
+  .compra .boton { padding: 14px 10px; font-size: 15px }
+  .compra .boton svg { display: none }
+  .ficha p:not(.nota),.proyecto p,.relato p { font-size: 16px }
+  .historia figure,.relato,.contacto .pareja,.consulta .pareja { margin-top: 28px }
+  .historia img { height: auto }
+  .contacto iframe { height: 330px }
+  .ubicacion-mapa { gap: 8px }
+  .pareja form { padding: 24px 18px }
+  .pareja form .boton { padding: 14px; gap: 12px }
+  .vacio .texto { margin: 10px 0; display: flex; width: fit-content }
+  .columnas { grid-template-columns: 1fr 1fr; gap: 30px 12px }
+  .columnas>div:first-child,.columnas>div:nth-child(3) { grid-column: 1 / -1 }
+  .columnas>div:last-child { grid-row: 2; grid-column: 2 }
+  footer { padding-top: 36px }
+  .legal { gap: 6px; margin-top: 30px }
+}
